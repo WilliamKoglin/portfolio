@@ -8,7 +8,7 @@
       "TypeScript",
       "Python"
     ],
-    "image": null,
+    "image": "productforge.png",
     "shortDescription": "An object analysis program",
     "sections": [
       {
@@ -35,18 +35,19 @@
       "FastAPI",
       "SerpAPI (Google Flights)",
       "React",
-      "PostgreSQL"
+      "PostgreSQL",
+      "Docker"
     ],
-    "image": null,
+    "image": "revroutes.png",
     "shortDescription": "Integration of an MLP with API calls",
     "sections": [
       {
         "title": "Background",
-        "text": "RevRoutes is a full-stack web application that applies the Flight Buffer Model project (below) to plan routes from College Station."
+        "text": "RevRoutes is a full-stack, dockerized, web application that applies the Flight Buffer Model project (below) to plan routes from College Station."
       },
       {
         "title": "Design decisions",
-        "text": "I worked with a Serp API's Google Flights engine to obtain flight data to send into the model to predict delays between flights and obtain a 90th percentile buffer. Because of limited API calls, I cached flight data in a PostgreSQL database for reuse when possible."
+        "text": "I worked with a Serp API's Google Flights engine to obtain flight data to send into the model to predict delays between flights and obtain a 90th percentile buffer. Because of limited API calls, I cached flight data in a PostgreSQL database for reuse when possible. I implemented Docker for consistent startup across different devices."
       },
       {
         "title": "What I learned",
