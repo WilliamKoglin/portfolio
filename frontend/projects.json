@@ -22,6 +22,10 @@
       {
         "title": "What I learned",
         "text": "I made design decisions keeping in mind what was achievable across the entire project during the semester. I coordinated frontend work with a team and teaching members React, Three.js, and common development practices."
+      },
+      {
+        "title": "Quantifiable impact",
+        "text": "Coordinated a frontend team of 2 contributors to deliver an interactive shape analysis app within one semester. The app supports 3 shape types, 3 dimensions, and 3 material options. I also helped onboard 3 teammates to React, Three.js, and shared development practices."
       }
     ],
     "year": 2026,
@@ -52,6 +56,10 @@
       {
         "title": "What I learned",
         "text": "I learned how to bring together API data, user input, and a machine learning model in one trip-planning flow."
+      },
+      {
+        "title": "Quantifiable impact",
+        "text": "Built a flight planning flow that combines Google Flights data with a delay prediction model to calculate a 90th percentile connection buffer. PostgreSQL caching eliminates redundant SERPAPI calls, while the Docker Compose enabled one-command application startup."
       }
     ],
     "year": 2026,
@@ -81,6 +89,10 @@
       {
         "title": "What I learned",
         "text": "I gained experience preparing public data using data processing libraries and using a neural network to make predictions for a numerical value."
+      },
+      {
+        "title": "Quantifiable impact",
+        "text": "Trained an MLP on ~4 million flight records to predict delays and estimate a 90th percentile connection buffer. The model achieved MAE of ~25 minutes on withheld 20% of data, providing the prediction component used by RevRoutes."
       }
     ],
     "year": 2026,
@@ -111,6 +123,10 @@
       {
         "title": "What I learned",
         "text": "I explored different search algorithms and approaches and learned about their memory, runtime, and complexity tradeoffs. I also learned about the purpose of Docker and a bit about hosting on Render to eventually bring my Mini Me application to a live site as well."
+      },
+      {
+        "title": "Quantifiable impact",
+        "text": "Implemented an interactive 15-puzzle solver using IDA*. It solves 50% of tested puzzles within 1-hour, while staying under Render's 512 MB memory limit. The app supports both random puzzle generation and user-entered boards. Previous A* algorithm solves 50% of tested puzzles within 15 minutes, but exceeds Render's memory limit."
       }
     ],
     "year": 2026,
@@ -140,6 +156,10 @@
       {
         "title": "What I learned",
         "text": "I practiced shaping prompts, managing conversation context, the basics of API calls, and the libraries of React and FastAPI"
+      },
+      {
+        "title": "Quantifiable impact",
+        "text": "Built and deployed a conversational chatbot over a six-week mentorship project. The app manages conversation context within a 1200 prompt limit and supports ~10 turns per session depending on message length. I later migrated its model integration from OpenAI to Gemini to keep the deployed app working after the original API key expired."
       }
     ],
     "year": 2025,
