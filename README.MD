@@ -7,4 +7,5 @@ example command:
 cd /portfolio/frontend
 python3 -m http.server 8000
 
-Nothing fancy or over the top vibecoding yet. Baby steps.
+# Content
+This website contains a display of projects as of December 2026. Future projects and their documentation as well as video demos for previous and future projects are TBA.
