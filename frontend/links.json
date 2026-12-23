@@ -1,0 +1,61 @@
+{
+  "profile": {
+    "socials": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/WilliamKoglin/"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/in/william-koglin/"
+      }
+    ],
+    "contact": "mailto:wjbkoglin@gmail.com",
+    "resume": "https://williamkoglin.dev"
+  },
+  "nodes": {
+    "product-forge": [
+      {
+        "label": "Repository",
+        "url": "https://github.com/WilliamKoglin/Product-Forge/"
+      }
+    ],
+    "revroutes": [
+      {
+        "label": "Repository",
+        "url": "https://github.com/WilliamKoglin/revroutes/"
+      }
+    ],
+    "flight-buffer-model": [
+      {
+        "label": "Repository",
+        "url": "https://github.com/WilliamKoglin/flightBufferModel/"
+      }
+    ],
+    "15-puzzle-solver": [
+      {
+        "label": "Repository",
+        "url": "https://github.com/WilliamKoglin/15SolverFullStack/"
+      },
+      {
+        "label": "Live project",
+        "url": "https://one5solverfullstack.onrender.com/"
+      }
+    ],
+    "mini-me-chatbot": [
+      {
+        "label": "Repository",
+        "url": "https://github.com/WilliamKoglin/personalWebapp/"
+      },
+      {
+        "label": "Live project",
+        "url": "https://personalwebapp-frontend.onrender.com/will/"
+      }
+    ]
+  },
+  "survey": {
+    "formUrl": null,
+    "nodeEntryId": null,
+    "commentEntryId": null
+  }
+}
