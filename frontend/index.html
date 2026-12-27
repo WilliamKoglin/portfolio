@@ -1,39 +1,14 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#1c1c1c">
-    <meta name="description" content="William Koglin's portfolio website.">
-    <title>William Koglin</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="projects.js" defer></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08090b" />
+    <meta name="description" content="An interactive portfolio network." />
+    <title>Portfolio · MLP</title>
   </head>
   <body>
-    <header class="topbar">
-      <a class="site-name" href="index.html">William Koglin</a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a class="current" href="index.html">Home</a>
-        <a href="projects.html">Projects</a>
-      </nav>
-    </header>
-    <main>
-      <section class="profile">
-        <img class="profile-image" src="images/obsidian.png" alt="A network of connected nodes on a dark background" draggable="false">
-        <div class="profile-content">
-          <h1>William Koglin</h1>
-          <p class="description">A student interested in the intersection of robotics and AI.</p>
-          <nav class="social-links" aria-label="Social links">
-            <a href="https://github.com/WilliamKoglin/" target="_blank" rel="noreferrer"><img src="images/githubicon.png" alt="" draggable="false">GitHub</a>
-            <a href="https://linkedin.com/in/william-koglin/" target="_blank" rel="noreferrer"><img src="images/linkedinicon.png" alt="" draggable="false">LinkedIn</a>
-            <a href="mailto:wjbkoglin@gmail.com"><img src="images/emailicon.png" alt="" draggable="false">Email</a>
-          </nav>
-        </div>
-      </section>
-      <section class="project-section" id="projects">
-        <h2>Projects</h2>
-        <div class="project-bars" data-project-list="home"></div>
-      </section>
-    </main>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

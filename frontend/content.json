@@ -1,0 +1,273 @@
+{
+  "layers": [
+    {
+      "id": "input",
+      "label": "Home"
+    },
+    {
+      "id": "experience",
+      "label": "Experience"
+    },
+    {
+      "id": "projects",
+      "label": "Projects"
+    },
+    {
+      "id": "output",
+      "label": "Survey"
+    }
+  ],
+  "homeId": "home",
+  "survey": {
+    "nodeId": "survey"
+  },
+  "nodes": [
+    {
+      "id": "home",
+      "layer": "input",
+      "title": "William Koglin",
+      "summary": "A student comitted to learning about the tech industry. Willing to pick up new technologies, build with them, and own the products.",
+      "skills": [
+        "*"
+      ],
+      "sections": [],
+      "nodeText": "WK"
+    },
+    {
+      "id": "aggie-coding-club",
+      "layer": "experience",
+      "title": "Aggie Coding Club",
+      "subtitle": "Technical club · Frontend lead",
+      "summary": "Co-managed Product Forge and coordinated frontend work with the backend team.",
+      "skills": [],
+      "sections": [
+        {
+          "title": "Experience",
+          "text": "During the Fall 2026 semester. I co-managed a project for Aggie Coding Club. As the frontend lead, I coordinated the frontend team with the backend to deliver an application that analysed the properties of different shapes across different dimensions and materials. I was a point of reference for the frameworks we used."
+        }
+      ],
+      "nodeText": "AC",
+      "projects": [
+        "product-forge"
+      ]
+    },
+    {
+      "id": "education",
+      "layer": "experience",
+      "title": "College Curriculum",
+      "subtitle": "Education",
+      "summary": "Texas A&M University. Class of 2029. Current GPA: 4.0",
+      "skills": [
+        "Academia"
+      ],
+      "sections": [],
+      "nodeText": "CC"
+    },
+    {
+      "id": "personal-projects",
+      "layer": "experience",
+      "title": "Personal Projects",
+      "subtitle": "Projects",
+      "summary": "Personal projects are a great opportunity to familiarize myself with technology outside of class. Being able to build with extra libraries and continue learning brings valuable experience.",
+      "skills": [],
+      "sections": [],
+      "nodeText": "PP",
+      "projects": [
+        "revroutes",
+        "flight-buffer-model",
+        "15-puzzle-solver",
+        "mini-me-chatbot"
+      ]
+    },
+    {
+      "id": "untrained",
+      "layer": "experience",
+      "title": "Untrained",
+      "subtitle": "Open node",
+      "summary": "An open node for a future experience or education entry. I am always looking to add to my skillset.",
+      "skills": [],
+      "placeholder": true,
+      "sections": [],
+      "nodeText": "UN"
+    },
+    {
+      "id": "product-forge",
+      "layer": "projects",
+      "title": "Product Forge",
+      "subtitle": "2026",
+      "summary": "An object analysis program",
+      "skills": [
+        "React",
+        "Vite",
+        "Three.js",
+        "TypeScript",
+        "Python"
+      ],
+      "sections": [
+        {
+          "title": "Background",
+          "text": "During the Fall 2026 semester. I co-managed a project for Aggie Coding Club. As the frontend lead, I coordinated the frontend team with the backend to deliver an application that analysed the properties of different shapes across different dimensions and materials. I was a point of reference for the frameworks we used."
+        },
+        {
+          "title": "Design decisions",
+          "text": "The frontend uses React, TypeScript, and Three.js for a basic stack. The backend used a local HTTP server to host endpoints for information as it was simpler than FastAPI."
+        },
+        {
+          "title": "What I learned",
+          "text": "I made design decisions keeping in mind what was achievable across the entire project during the semester. I coordinated frontend work with a team and teaching members React, Three.js, and common development practices."
+        },
+        {
+          "title": "Quantifiable impact",
+          "text": "Coordinated a frontend team of 2 contributors to deliver an interactive shape analysis app within one semester. The app supports 3 shape types, 3 dimensions, and 3 material options. I also helped onboard 3 teammates to React, Three.js, and shared development practices."
+        }
+      ],
+      "image": "/project-images/productforge.png",
+      "nodeText": "PF"
+    },
+    {
+      "id": "revroutes",
+      "layer": "projects",
+      "title": "RevRoutes",
+      "subtitle": "2026",
+      "summary": "Integration of an MLP with API calls",
+      "skills": [
+        "FastAPI",
+        "SerpAPI (Google Flights)",
+        "React",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "sections": [
+        {
+          "title": "Background",
+          "text": "RevRoutes is a full-stack, dockerized, web application that applies the Flight Buffer Model project (below) to plan routes from College Station."
+        },
+        {
+          "title": "Design decisions",
+          "text": "I worked with a Serp API's Google Flights engine to obtain flight data to send into the model to predict delays between flights and obtain a 90th percentile buffer. Because of limited API calls, I cached flight data in a PostgreSQL database for reuse when possible. I implemented Docker for consistent startup across different devices."
+        },
+        {
+          "title": "What I learned",
+          "text": "I learned how to bring together API data, user input, and a machine learning model in one trip-planning flow."
+        },
+        {
+          "title": "Quantifiable impact",
+          "text": "Built a flight planning flow that combines Google Flights data with a delay prediction model to calculate a 90th percentile connection buffer. PostgreSQL caching eliminates redundant SERPAPI calls, while the Docker Compose enabled one-command application startup."
+        }
+      ],
+      "image": "/project-images/revroutes.png",
+      "nodeText": "RE"
+    },
+    {
+      "id": "flight-buffer-model",
+      "layer": "projects",
+      "title": "Flight Buffer Model",
+      "subtitle": "2026",
+      "summary": "A flight delay MLP trained on a public dataset",
+      "skills": [
+        "NumPy",
+        "pandas",
+        "PyTorch",
+        "MLP"
+      ],
+      "sections": [
+        {
+          "title": "Background",
+          "text": "The Flight Buffer Model is a neural network trained on a public flight dataset to estimate flight delays."
+        },
+        {
+          "title": "Design decisions",
+          "text": "The model uses a multilayer perceptron and a Python data and machine learning stack to make delay predictions and produce a 90th percentile buffer for use in RevRoutes."
+        },
+        {
+          "title": "What I learned",
+          "text": "I gained experience preparing public data using data processing libraries and using a neural network to make predictions for a numerical value."
+        },
+        {
+          "title": "Quantifiable impact",
+          "text": "Trained an MLP on ~4 million flight records to predict delays and estimate a 90th percentile connection buffer. The model achieved MAE of ~25 minutes on withheld 20% of data, providing the prediction component used by RevRoutes."
+        }
+      ],
+      "image": null,
+      "nodeText": "FBM"
+    },
+    {
+      "id": "15-puzzle-solver",
+      "layer": "projects",
+      "title": "15-Puzzle Solver",
+      "subtitle": "2026",
+      "summary": "IDA* algorithm implementation",
+      "skills": [
+        "IDA* Algorithm",
+        "Docker",
+        "React",
+        "FastAPI",
+        "Render"
+      ],
+      "sections": [
+        {
+          "title": "Background",
+          "text": "This project is an interactive solver for the 15-puzzle. The backend features a Docker startup. It features random puzzle generation as a sandbox as well as puzzle input option for direct solving. Different algorithms were explored in previous iterations of the project, but IDA* is the final choice."
+        },
+        {
+          "title": "Design decisions",
+          "text": "IDA* algorithm was used to balance memory constraints and runtime. It is quick enough to solve most puzzles in a relatively short amount of time while staying under the allocated Render memory budget. Docker was implemented to learn more about why Docker is important."
+        },
+        {
+          "title": "What I learned",
+          "text": "I explored different search algorithms and approaches and learned about their memory, runtime, and complexity tradeoffs. I also learned about the purpose of Docker and a bit about hosting on Render to eventually bring my Mini Me application to a live site as well."
+        },
+        {
+          "title": "Quantifiable impact",
+          "text": "Implemented an interactive 15-puzzle solver using IDA*. It solves 50% of tested puzzles within 1-hour, while staying under Render's 512 MB memory limit. The app supports both random puzzle generation and user-entered boards. Previous A* algorithm solves 50% of tested puzzles within 15 minutes, but exceeds Render's memory limit."
+        }
+      ],
+      "image": "/project-images/fifteenicon.png",
+      "nodeText": "15"
+    },
+    {
+      "id": "mini-me-chatbot",
+      "layer": "projects",
+      "title": "Mini Me Chatbot",
+      "subtitle": "2025",
+      "summary": "Prompt engineering, context management, and API calls",
+      "skills": [
+        "Google Gemini API",
+        "React",
+        "FastAPI",
+        "Render"
+      ],
+      "sections": [
+        {
+          "title": "Background",
+          "text": "Mini Me Chatbot is a conversational project focused on prompt engineering and context management. I completed this project under the mentorship of two industry developers (backend and frontend) over a six-week period during the summer of 2025. Later on I changed the original OpenAI API tool, specifically a call to gpt-4o-mini and a tiktoken 1200-token input limit, to use Google Gemini API since the API key was no longer in use."
+        },
+        {
+          "title": "Design decisions",
+          "text": "The app uses a React frontend and FastAPI backend. Prompt lengths were trimmed in order to manage token usage between prompts. Metaprompting was used to create a developer prompt to obtain desirable responses. API infrastructure was changed when API keys expired."
+        },
+        {
+          "title": "What I learned",
+          "text": "I practiced shaping prompts, managing conversation context, the basics of API calls, and the libraries of React and FastAPI"
+        },
+        {
+          "title": "Quantifiable impact",
+          "text": "Built and deployed a conversational chatbot over a six-week mentorship project. The app manages conversation context within a 1200 prompt limit and supports ~10 turns per session depending on message length. I later migrated its model integration from OpenAI to Gemini to keep the deployed app working after the original API key expired."
+        }
+      ],
+      "image": "/project-images/minime.png",
+      "nodeText": "MM"
+    },
+    {
+      "id": "survey",
+      "layer": "output",
+      "title": "Survey",
+      "summary": "Did anyhting catch your eye? I would love to hear your feedback!",
+      "skills": [
+        "*"
+      ],
+      "sections": [],
+      "nodeText": "SU"
+    }
+  ]
+}
