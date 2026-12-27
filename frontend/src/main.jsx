@@ -100,7 +100,7 @@ function Detail({ node, onNavigate, skill, onSkill }) {
   const layer = content.layers.find(l => l.id === node.layer);
   return <article className={`detail-card ${isHome ? 'home-detail' : ''}`} key={node.id}>
     <div className="detail-scroll" tabIndex="0" aria-label={`Details for ${node.title}`}>
-      <div className="eyebrow"><span className="status-dot" />{layer?.label} layer {node.placeholder && '· Placeholder'}</div>
+      <div className="eyebrow"><span className="status-dot" />{layer?.label} {node.placeholder && '· Placeholder'}</div>
       <h1 className={isHome ? 'handwritten' : ''}>{node.title}</h1>
       {node.subtitle && <p className="subtitle">{node.subtitle}</p>}
       <p className="summary">{node.summary}</p>
