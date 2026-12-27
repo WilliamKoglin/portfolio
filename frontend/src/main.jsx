@@ -51,49 +51,7 @@ function NavIcon({ name }) {
   return file ? <img className="nav-icon" src={import.meta.env.BASE_URL + 'images/' + file} alt="" /> : null;
 }
 
-const allSkills = [...new Set(content.nodes.flatMap(node => node.skills || []).filter(s => s !== '*'))].sort((a, b) => a.localeCompare(b));
-
-function SkillPicker({ skill, onSkill, clearSkill }) {
-  const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState('');
-  const [index, setIndex] = useState(0);
-  const input = useRef(null);
-  const results = allSkills.filter(s => s.toLowerCase().includes(query.toLowerCase()));
-  function choose(value) {
-    onSkill(value);
-    setOpen(false);
-    setQuery('');
-    input.current?.blur();
-  }
-  function keys(e) {
-    e.stopPropagation();
-    if (e.key === 'Escape') { setOpen(false); input.current?.blur(); }
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      e.preventDefault();
-      setOpen(true);
-      setIndex(i => Math.max(0, Math.min(results.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1))));
-    }
-    if (e.key === 'Enter' && open && results[index]) { e.preventDefault(); choose(results[index]); }
-  }
-  return <div className="skill-picker" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}
-    onKeyDown={e => { if (e.target === input.current) keys(e); }}>
-    <div className="skill-input-row">
-      <input ref={input} role="combobox" aria-label="Search skills" aria-expanded={open} aria-controls="skill-options"
-        aria-autocomplete="list" aria-activedescendant={open && results[index] ? 'skill-option-' + index : undefined}
-        placeholder={skill ? 'Skill: ' + skill : 'Search skills'} value={query}
-        onFocus={() => { setOpen(true); setIndex(0); }}
-        onChange={e => { setQuery(e.target.value); setIndex(0); setOpen(true); }} />
-      {skill && <button className="clear-skill" onClick={() => { clearSkill(); setQuery(''); setOpen(false); }} aria-label="Clear skill filter">×</button>}
-    </div>
-    {open && <div className="skill-options" id="skill-options" role="listbox" aria-label="Skills">
-      {results.map((s, i) => <div key={s} id={'skill-option-' + i} role="option" aria-selected={i === index}
-        className={i === index ? 'chosen' : ''} onMouseDown={e => e.preventDefault()} onClick={() => choose(s)}>{s}</div>)}
-      {!results.length && <p>No matching skills</p>}
-    </div>}
-  </div>;
-}
-
-function Header({ mode, setMode, goHome, skill, onSkill, clearSkill }) {
+function Header({ mode, setMode, goHome, skill, clearSkill }) {
   return <header className="topbar">
     <div className="identity">
       <button className="brand" onClick={goHome} aria-label="Go to home">
@@ -104,7 +62,7 @@ function Header({ mode, setMode, goHome, skill, onSkill, clearSkill }) {
       </nav>
     </div>
     <div className="header-actions">
-      <SkillPicker skill={skill} onSkill={onSkill} clearSkill={clearSkill} />
+      {skill && <button className="filter-pill" onClick={clearSkill}>Skill: {skill} ×</button>}
       <nav className="view-switch" aria-label="View mode">
         <button onClick={() => setMode(mode === 'overview' ? 'focus' : 'overview')} aria-pressed={mode === 'overview'}>
           {mode === 'overview' ? 'Zoom in' : 'Zoom out'}
@@ -119,26 +77,16 @@ function Header({ mode, setMode, goHome, skill, onSkill, clearSkill }) {
 }
 
 function Survey() {
-  const [choice, setChoice] = useState(content.homeId);
-  const [comment, setComment] = useState('');
   const [notice, setNotice] = useState('');
   function openForm(event) {
     event.preventDefault();
     if (!links.survey.formUrl) return;
     try {
       const url = new URL(links.survey.formUrl);
-      if (links.survey.nodeEntryId) url.searchParams.set('entry.' + links.survey.nodeEntryId, byId.get(choice)?.title || choice);
-      if (links.survey.commentEntryId && comment) url.searchParams.set('entry.' + links.survey.commentEntryId, comment);
       window.open(url.toString(), '_blank', 'noopener,noreferrer');
     } catch { setNotice('The Google Form URL needs to be updated.'); }
   }
   return <form className="survey-form" onSubmit={openForm}>
-    <label htmlFor="survey-choice">Which node caught your eye?</label>
-    <select id="survey-choice" value={choice} onChange={e => setChoice(e.target.value)}>
-      {content.nodes.filter(n => n.id !== content.survey.nodeId).map(n => <option value={n.id} key={n.id}>{n.title}</option>)}
-    </select>
-    <label htmlFor="survey-comment">Comment <span className="muted">(optional)</span></label>
-    <textarea id="survey-comment" rows="3" value={comment} onChange={e => setComment(e.target.value)} />
     <button className="primary-button" type="submit" disabled={!links.survey.formUrl}>Open Google Form ↗</button>
     {!links.survey.formUrl && <p className="muted">Add your Google Form URL in <code>links.json</code> to enable this link.</p>}
     {notice && <p role="status">{notice}</p>}
@@ -183,7 +131,9 @@ function Detail({ node, onNavigate, skill, onSkill }) {
           }}>{project.title} →</a> : null;
         })}</div>
       </section>}
-      {!!nodeLinks.length && <div className="resource-links">{nodeLinks.filter(l => l.url).map(l => <a key={l.label} href={l.url} target="_blank" rel="noreferrer">{l.label} ↗</a>)}</div>}
+      {!!nodeLinks.length && <div className="resource-links">{nodeLinks.map(l => l.url
+        ? <a key={l.label} href={l.url} target="_blank" rel="noreferrer">{l.label} ↗</a>
+        : <span className="link-placeholder" key={l.label}>{l.label} · add URL in links.json</span>)}</div>}
       {isSurvey && <Survey />}
     </div>
   </article>;
@@ -315,7 +265,7 @@ function App() {
 
   const reversed = point.layerIndex >= 2;
   return <>
-    <Header skill={skill} onSkill={onSkill} clearSkill={() => setSkill(null)} mode={mode} setMode={m => { setIntro(false); if (m === 'focus') navigate(selected); else setMode(m); }} goHome={home} />
+    <Header skill={skill} clearSkill={() => setSkill(null)} mode={mode} setMode={m => { setIntro(false); if (m === 'focus') navigate(selected); else setMode(m); }} goHome={home} />
     <main className="shell">
       <p className="sr-only" role="status" aria-live="polite">{mode === 'focus' ? `Selected ${node.title}` : mode + ' view'}</p>
 

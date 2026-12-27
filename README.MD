@@ -21,10 +21,6 @@ Images live in `frontend/public/images/` and `frontend/public/pimages/`. Set a n
 
 Edit URLs in `frontend/links.json`. Profile links include contact, resume, and social links. Project links are keyed by node ID. A null resume or form URL is shown as pending until configured.
 
-## Google Form
-
-Create a Google Form with a node question and an optional comment question. In Google Forms, use the pre-filled link feature to find the numeric `entry` IDs for those questions. Set `survey.formUrl` to the published form URL and set `nodeEntryId` and `commentEntryId` to those numeric IDs in `links.json`. The survey opens the form in a new tab with the configured answers prefilled. Visitors submit directly to Google Forms. Without entry IDs, the form opens without those answers prefilled.
-
 ## Deploy on AWS Amplify Hosting
 
 Connect this repository and branch to Amplify Hosting. The root `amplify.yml` installs dependencies and publishes `frontend/dist`. Use a current supported Node.js version matching the local requirement. No server, database, analytics, or form service is included. Node links use URL fragments, such as `/#flight-buffer-model`, so static hosting needs no route rewrites. Check the current Amplify pricing and account limits before deployment.

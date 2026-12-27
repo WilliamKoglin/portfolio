@@ -218,3 +218,4 @@ h1, h2 { font-family: var(--serif); font-weight: 400; }
   .skill-picker { width: 130px; }
   .header-actions { flex-wrap: wrap; gap: 8px; }
 }
+.link-placeholder { color: var(--muted); font-size: 14px; }

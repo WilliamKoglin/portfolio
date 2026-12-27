@@ -26,7 +26,7 @@
       "id": "home",
       "layer": "input",
       "title": "William Koglin",
-      "summary": "A student interested in the intersection of robotics and AI.",
+      "summary": "A student comitted to learning about the tech industry. Willing to pick up new technologies, build with them, and own the products.",
       "skills": [
         "*"
       ],
@@ -52,40 +52,25 @@
       ]
     },
     {
-      "id": "nontechnical-job",
-      "layer": "experience",
-      "title": "[Nontechnical job]",
-      "subtitle": "Experience · Placeholder",
-      "summary": "Add your role, organization, dates, and a short description.",
-      "skills": [
-        "Custromer Service"
-      ],
-      "sections": [],
-      "placeholder": true,
-      "nodeText": "GK"
-    },
-    {
       "id": "education",
       "layer": "experience",
-      "title": "[Education]",
-      "subtitle": "Education · Placeholder",
-      "summary": "Add your school, program, and dates.",
+      "title": "College Curriculum",
+      "subtitle": "Education",
+      "summary": "Texas A&M University. Class of 2029. Current GPA: 4.0",
       "skills": [
         "Academia"
       ],
       "sections": [],
-      "placeholder": true,
-      "nodeText": "ED"
+      "nodeText": "CC"
     },
     {
       "id": "personal-projects",
       "layer": "experience",
       "title": "Personal Projects",
-      "subtitle": "Experience · Placeholder",
-      "summary": "Add a short description of your independent project experience.",
+      "subtitle": "Projects",
+      "summary": "Personal projects are a great opportunity to familiarize myself with technology outside of class. Being able to build with extra libraries and continue learning brings valuable experience.",
       "skills": [],
       "sections": [],
-      "placeholder": true,
       "nodeText": "PP",
       "projects": [
         "revroutes",
@@ -99,10 +84,10 @@
       "layer": "experience",
       "title": "Untrained",
       "subtitle": "Open node",
-      "summary": "An open node for a future experience or education entry.",
+      "summary": "An open node for a future experience or education entry. I am always looking to add to my skillset.",
       "skills": [],
-      "sections": [],
       "placeholder": true,
+      "sections": [],
       "nodeText": "UN"
     },
     {
